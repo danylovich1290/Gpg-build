@@ -1,0 +1,32 @@
+name: Crea APK GPG
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Estrai progetto
+        run: unzip -q gpg_source_bundle_v1.zip -d gpg_app
+
+      - name: Flutter pub get
+        working-directory: gpg_app
+        run: flutter pub get
+
+      - name: Build APK
+        working-directory: gpg_app
+        run: flutter build apk --debug
+
+      - name: Carica APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GPG-APK
+          path: gpg_app/build/app/outputs/flutter-apk/app-debug.apk
