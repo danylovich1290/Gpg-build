@@ -16,9 +16,11 @@ jobs:
 
       - name: Estrai progetto
         run: unzip -q gpg_source_bundle_v1.zip -d gpg_app
-- name: Crea progetto Android
-  working-directory: gpg_app
-    run: flutter create --project-name giffoni_sport --org it.giffonisport --platforms android .
+
+      - name: Crea progetto Android
+        working-directory: gpg_app
+        run: flutter create --project-name giffoni_sport --org it.giffonisport --platforms android .
+
       - name: Flutter pub get
         working-directory: gpg_app
         run: flutter pub get
@@ -31,4 +33,3 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GPG-APK
-          path: gpg_app/build/app/outputs/flutter-apk/app-debug.apk
